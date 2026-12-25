@@ -1,0 +1,5 @@
+# Install torch==2.7.1 and torchvision==0.22.1 separately for your platform.
+numpy==2.4.4
+pillow==12.2.0
+PyYAML==6.0.3
+datasets==5.0.1

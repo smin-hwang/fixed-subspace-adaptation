@@ -1,0 +1,34 @@
+backbone:
+  family: dinov3
+  model: dinov3_vits16
+  repo_dir: assets/dinov3
+  repo_revision: 6876159a11b4df116f30f667f8c9888617df0751
+  weights: assets/dinov3_vits16_pretrain_lvd1689m.pth
+  weights_sha256: 08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d
+dataset:
+  name: pacs
+  path: data/PACS
+  format: imagefolder
+  target_domain: art_painting
+  resize_size: 256
+  crop_size: 224
+  split_manifest: null
+method:
+  name: mean_gradient_fixed
+  rank: 8
+  alpha: 8
+  dropout: 0.0
+training:
+  seed: 0
+  epochs: 50
+  patience: 10
+  batch_size_per_domain: 16
+  num_workers: 4
+  device: cuda
+  sampler: domain_balanced_full_coverage
+  adapter_lr: 0.01
+  classifier_lr: 0.01
+basis:
+  probe_epochs: 3
+  num_batches: 50
+  cache_dir: outputs/bases

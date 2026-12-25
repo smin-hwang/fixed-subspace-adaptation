@@ -1,0 +1,32 @@
+backbone:
+  family: cradio_v3
+  model: C-RADIOv3-B
+  snapshot_path: assets/cradio_v3_b
+  revision: 44653a0482cf460bb4f12595fc3cc3dfecc403d1
+dataset:
+  name: pacs
+  path: data/PACS
+  format: imagefolder
+  target_domain: art_painting
+  resize_size: 256
+  crop_size: null
+  split_manifest: null
+method:
+  name: mean_gradient_fixed
+  rank: 8
+  alpha: 8
+  dropout: 0.0
+training:
+  seed: 0
+  epochs: 50
+  patience: 10
+  batch_size_per_domain: 16
+  num_workers: 4
+  device: cuda
+  sampler: domain_balanced_full_coverage
+  adapter_lr: 0.01
+  classifier_lr: 0.01
+basis:
+  probe_epochs: 3
+  num_batches: 50
+  cache_dir: outputs/bases
